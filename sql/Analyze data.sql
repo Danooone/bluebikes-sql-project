@@ -28,6 +28,8 @@ From dbo.stg_trips;
 Select Count(*) From dbo.stg_trips
 Where end_station_name IS NOT NULL And end_station_id is null
 
+-- проверка соответсвует ли один ID одной станции( ИИ ебать как помог)
+
 WITH pairs as (
     Select start_station_name,
            start_station_id
@@ -51,6 +53,7 @@ Group By start_station_name
 HAVING COUNT(Distinct start_station_id) > 1
 Order By id_count DESC, start_station_name;
 
+--узнаю есть ли возможность восстановаить ID( тут у самого бошка сообразила)
 
 WITH station as (
     Select start_station_name as name, MIN(start_station_id) as id
