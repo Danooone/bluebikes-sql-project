@@ -1,4 +1,4 @@
-
+use [250888]
 
 --8.3
 
@@ -44,4 +44,4 @@ Select
         Over (Partition By user_type_name) as median_min
 From dbo.v_rides
 
---Jaký je průměrný počet jízd na uživatele, pokud to dostupná data umožňují? -А никак нахуй данных нихуя нет, есть ток два типа еблана
+--Jaký je průměrný počet jízd na uživatele, pokud to dostupná data umožňují? -А никак нахуй данных нихуя нет, есть ток два типа еблана и нет ID
