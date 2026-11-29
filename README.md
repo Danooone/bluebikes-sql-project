@@ -108,6 +108,6 @@ erDiagram
 | `docs/` | final report, ER diagram, dashboard screenshot |
 
 > [!NOTE]
-> Raw data (~1 GB) is not included. Download it from [bluebikes.com/system-data](https://bluebikes.com/system-data) and run the scripts in order `01` → `10`, then the Power BI views.
+> Raw data  is not included. Download it from [bluebikes.com/system-data](https://bluebikes.com/system-data) and run the scripts in order `01` → `10`, then the Power BI views.
 
 **Tech stack:** MS SQL Server 2017 · T-SQL · DataGrip / SSMS · Power BI Desktop
