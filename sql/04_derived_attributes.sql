@@ -1,4 +1,5 @@
-
+--v_rides representation: trips with derived attributes
+--(duration, date ranges, weekdays/weekends, season, GPS distance)
 
  Create View dbo.v_rides as
      Select

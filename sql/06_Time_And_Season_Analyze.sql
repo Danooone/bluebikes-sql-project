@@ -1,21 +1,20 @@
-
 --8.2
 
---Подсчет поездок по месяцам
+--Monthly Trip Count
 Select
     start_month,
     Count(*) as rides
 From dbo.v_rides
 Group By start_month
 
---Подсчет поездок по времени в течении одного дня
+--Counting Trips by Time Over the Course of a Day
 Select
     start_hour,
     Count(*) as rides
 From dbo.v_rides
 Group By start_hour
 
---Разница между кол-вом поездок в выходные и будни в течении года
+--The difference between the number of trips on weekends and weekdays throughout the year
 Select
     week_day,
     start_month,
@@ -28,7 +27,7 @@ Group By week_day,start_month
 Order By start_month
 
 
---Разница между сезонами
+--The Difference Between the Seasons
 Select
     season,
     Count(*) as rides,
@@ -37,7 +36,7 @@ Select
 From dbo.v_rides
 Group By season
 
---В какое время чаще всего использовались
+--At what time were bicycles used most often
 Select
     Cast(ride_start as date) as ride_date,
     start_hour,

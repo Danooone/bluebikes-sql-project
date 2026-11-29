@@ -1,8 +1,6 @@
+--Preparing for Analytics in Power BI
 
-
---Подготовка к Аналитике в PowerBI
-
---Аналитика по дням (динамика по времени, сравнение типов)
+--Daily Analytics (Trends Over Time, Comparison of Types)
 Create View dbo.v_pbi_daily as
 Select
     Cast(ride_start as date) as ride_date,
@@ -17,7 +15,7 @@ Select
 From dbo.v_rides
 Group By Cast(ride_start as date), start_month, season, week_day,user_type_name, rideable_type_name
 
---Аналитика по часам (нагрузки в течении дня)
+--Hourly Analytics (Workload Throughout the Day)
 Create View dbo.v_pbi_hourly as
 Select start_hour,
        day_name,
@@ -27,7 +25,7 @@ Select start_hour,
 From dbo.v_rides
 Group By start_hour, day_name, week_day, user_type_name
 
---Аналитика станций (карта и баланс)
+--Station Analytics (Map and Balance)
 Create View dbo.v_pbi_stations as
 Select b.station_name,
        b.departures,

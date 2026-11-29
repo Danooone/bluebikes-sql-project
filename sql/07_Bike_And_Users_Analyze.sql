@@ -1,8 +1,6 @@
-use [250888]
-
 --8.3
 
---Сколько на чем катаются
+--How much do people ride, and what kinds of bikes do they ride
 Select
     rideable_type_name,
     Count(*) as rides,
@@ -10,7 +8,7 @@ Select
 From dbo.v_rides
 Group By rideable_type_name
 
---Проверка по расстоянию и времени поздки у членов и левых людей уже была в 8.1 поэтому тут сравним количество по времени
+--We already checked the distance and time differences for members and non-members in version 8.1, so here we'll compare the numbers based on time.
 Select
     start_hour,
     Sum(Case When user_type_name = 'member' then 1 else 0 End) as member_ride,
@@ -18,7 +16,7 @@ Select
 From dbo.v_rides
 Group By start_hour
 
---Инфа по использованию пользователям
+--Information on User Usage
 Select
     user_type_name,
     Avg(duration_min) as avg_min,
@@ -27,7 +25,7 @@ Select
 From dbo.v_rides
 Group By user_type_name
 
---Распределение по времени использования
+--Breakdown by usage time
 Select
     user_type_name,
     Sum(Case When duration_min < 10 Then 1 Else 0 End) as under_10,
@@ -37,11 +35,9 @@ Select
 From dbo.v_rides
 Group By user_type_name
 
---Медиана по времни среди пользователей
+--Median time among users
 Select
     Distinct user_type_name,
     Percentile_Cont(0.5) Within Group (Order By duration_min)
         Over (Partition By user_type_name) as median_min
 From dbo.v_rides
-
---Jaký je průměrný počet jízd na uživatele, pokud to dostupná data umožňují? -А никак нахуй данных нихуя нет, есть ток два типа еблана и нет ID

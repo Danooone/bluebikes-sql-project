@@ -1,10 +1,10 @@
-use [250888];
+
 Select LEFT(started_at, 7) as Month,
        Count(*) as rides From dbo.stg_trips
 Group By LEFT(started_at, 7)
 Order By Month
 
---Проверка проебов
+--Check which fields contain empty entries
 
 Select
     SUM(CASE When ride_id IS NULL OR ride_id = '' Then  1 Else  0 END) as no_ride_id,
@@ -23,12 +23,12 @@ Select
 From dbo.stg_trips;
 
 
---Ебля со станциями
+--Resolving Issues with Blank Fields in Station Names
 
 Select Count(*) From dbo.stg_trips
 Where end_station_name IS NOT NULL And end_station_id is null
 
--- проверка соответсвует ли один ID одной станции( ИИ ебать как помог)
+--Check whether one ID corresponds to one station
 
 WITH pairs as (
     Select start_station_name,
@@ -53,7 +53,7 @@ Group By start_station_name
 HAVING COUNT(Distinct start_station_id) > 1
 Order By id_count DESC, start_station_name;
 
---узнаю есть ли возможность восстановаить ID( тут у самого бошка сообразила)
+--Find out if it's possible to retrieve the station name based on its ID
 
 WITH station as (
     Select start_station_name as name, MIN(start_station_id) as id
@@ -68,7 +68,7 @@ LEFT JOIN station st ON st.name = s.end_station_name
 Where s.end_station_name <> ''
   And(s.end_station_id IS NULL OR s.end_station_id = '');
 
---тип транспорта где бросают
+--Type of transportation where passengers get off (at stations or not)
 
 Select rideable_type,
        COUNT(*) as all_rides,
@@ -78,7 +78,7 @@ From dbo.stg_trips
 Group By rideable_type;
 
 
---время
+--Sorting Trips by Time
 
 WITH travel_time as (
     Select *,DATEDIFF(Second, started_at, ended_at) as duration_sec From dbo.stg_trips
@@ -107,7 +107,7 @@ From travel_time
     END
 Order By time_long
 
---координаты
+--Searching for anomalies in coordinates
 
 Select MIN(start_lat) as min_lat, MAX(start_lat) as max_lat,
        MIN(start_lng) as min_lng, MAX(start_lng) as max_lng
@@ -117,7 +117,7 @@ Select MIN(end_lat) as min_lat, MAX(end_lat) as max_lat,
        MIN(end_lng) as min_lng, MAX(end_lng) as max_lng
 From dbo.stg_trips;
 
---Скок идет нахуй при переносе
+--Filter criteria and calculating how many rows will be deleted
 
 WITH travel_time as (
     Select *,

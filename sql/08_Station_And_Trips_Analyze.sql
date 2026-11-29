@@ -1,8 +1,6 @@
-USE [250888]
-
 --8.4
 
---View модель для большей оптимизации при поиске балланса станций
+--View the model for greater optimization when determining station balance
 Create View dbo.v_station_balance as
 With departures as (
     Select
@@ -31,7 +29,7 @@ Left Join departures d on d.station_id = s.station_id
 Left Join arrivals a   on a.station_id = s.station_id
 
 
---Станции где старт и финиш не совпадают
+--Stations where the number of departures and arrivals differs (discrepancy > 20%)
 Select
     station_name,
     departures,
@@ -42,7 +40,7 @@ From dbo.v_station_balance
 Where departures + arrivals >= 1000 And (departures > arrivals * 1.2 Or arrivals > departures * 1.2)
 Order By balance_pct
 
---Наибольший избыток
+--The largest surplus
 Select Top 10
     station_name,
     departures,
@@ -51,7 +49,7 @@ Select Top 10
 From dbo.v_station_balance
 Order By balance DESC
 
---Станции которые пустеют
+--Stations That Are Becoming Empty
 Select Top 10
     station_name,
     departures,
@@ -60,7 +58,7 @@ Select Top 10
 From dbo.v_station_balance
 Order By balance
 
---Самые популярные маршруты
+--Most Popular Routes
 Select Top 10
     s1.station_name as start_station,
     s2.station_name as end_station,
@@ -72,7 +70,7 @@ Where r.start_station_id <> r.end_station_id
 Group By s1.station_name, s2.station_name
 Order By rides DESC
 
---Самые популярные маршруты по  типу(ниже все они)
+--The most popular routes by user type and bike type (listed below)
 Select Top 5
     s1.station_name as start_station,
     s2.station_name as end_station,

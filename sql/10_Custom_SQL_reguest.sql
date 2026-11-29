@@ -1,8 +1,7 @@
-
 --Custom Request SQL
 
---В какие часы со станции уезжают в будни: утром (7-9) или вечером (16-18), DESC меняем на ASC и сверху окажутся станции, которые пустеют вечером
---Утром едут на работу, вечером с нее
+--At what times do people leave the station on weekdays: in the morning (7–9) or in the evening (16–18)? If we change DESC to ASC, the stations that empty out in the evening will appear at the top.
+--In the morning, people go to work; in the evening, they come home from work.
 Select Top 10
     s.station_name,
     Sum(Case When r.start_hour Between 7 And 9   Then 1 Else 0 End) as morning_departures,
@@ -13,8 +12,8 @@ Where r.week_day = 'Weekdays'
 Group By s.station_name
 Order By Sum(Case When r.start_hour Between 7 And 9 Then 1 Else 0 End)- Sum(Case When r.start_hour Between 16 And 18 Then 1 Else 0 End) DESC
 
---Станции старта с наибольшей долей случайных пользователей
---Станции которые популярны у туристов стоит ставить больше на выходные и туристические сезоны
+--Stations with the highest proportion of casual users
+--Stations that are popular with tourists should be prioritized more on weekends and during tourist seasons
 Select Top 15
     s.station_name,
     Count(*) as rides,

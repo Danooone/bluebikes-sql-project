@@ -1,13 +1,13 @@
-USE [250888];
-
---Если не нравится дб то активируем это и сносим нахуй все
+--Cleaning up in case of an error while filling out tables 
 
 Drop TABLE If EXISTS dbo.rideable_type;
 Drop TABLE If EXISTS dbo.user_type;
 Drop TABLE If EXISTS dbo.stations;
 Drop TABLE If EXISTS dbo.rides;
 
---Создаем нашу дб(наконец то)
+--Creating a relational database 
+
+--Users
 
 Create Table dbo.user_type
 (
@@ -15,11 +15,15 @@ Create Table dbo.user_type
     user_type_name Nvarchar(20) NOT NULL
 );
 
+--Type of bicycle
+
 Create Table dbo.rideable_type
 (
     rideable_type_id INT Primary Key,
     rideable_type_name Nvarchar(20) NOT NULL
 );
+
+--Stations
 
 Create Table dbo.stations
 (
@@ -28,6 +32,8 @@ Create Table dbo.stations
     station_lat Float,
     station_lng Float
 );
+
+--Rides
 
 Create Table dbo.rides
 (
@@ -47,18 +53,19 @@ Create Table dbo.rides
     Foreign Key (start_station_id) References dbo.stations(station_id),
     Foreign Key (end_station_id) References dbo.stations(station_id)
 )
---Импорт простой тут всего два значения можно и ручками
+--User Import
 Insert Into dbo.user_type Values (1, 'member'),(2, 'casual')
 
 Insert Into dbo.rideable_type Values ( 1, 'classic_bike'), (2, 'electric_bike')
 
---А тут надо поебаться, тут каталог из станций делаю ( С ИИ )
+--Reference Table: Station Name -> Station ID
 
 Select Distinct start_station_name as station_name, UPPER(start_station_id) as station_Id
 Into dbo.tempr_station_name
 From dbo.stg_trips
 Where start_station_id <> '' And start_station_name  <> '';
 Insert Into dbo.stations (station_id, station_name, station_lat, station_lng)
+
 
 Select UPPER(start_station_id),
     MAX(start_station_name),
@@ -68,7 +75,7 @@ From dbo.stg_trips
 Where start_station_id <> '' and start_station_name <> ''
 Group By UPPER(start_station_id)
 
--- тут заполнения поездок
+--Entering trip data into the database
 
 WITH travel_time as (
     Select *,

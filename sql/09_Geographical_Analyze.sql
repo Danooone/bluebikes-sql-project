@@ -1,8 +1,6 @@
-
-
 --8.5
 
---Растояния между стартом и концом
+--Distances between the start and the end
 Select
     Count(*) as rides,
     Avg(distance_km) as avg_km,
@@ -12,7 +10,7 @@ From dbo.v_rides
 Where distance_km > 0
 
 
---Чем отличаются поездки по типу велика
+--How do trips by bike differ
 Select
     rideable_type_name,
     Count(*) as rides,
@@ -23,7 +21,7 @@ From dbo.v_rides
 Where distance_km > 0
 Group By rideable_type_name
 
---Чем отличается по типу пользователя
+--How do trips differ by user type
 Select
     user_type_name,
     Count(*) as rides,
@@ -34,13 +32,13 @@ From dbo.v_rides
 Where distance_km > 0
 Group By user_type_name
 
---Поездки без координат(спиздили велик скорее всего)
+--Trips with no coordinates 
 Select
     Sum(Case When start_lat is null Or start_lng is null Then 1 Else 0 End) as no_start_gps,
     Sum(Case When end_lat is null Or end_lng is null Then 1 Else 0 End) as no_end_gps
 From dbo.v_rides
 
---Аномалии координат(отсутсвуют)
+--Coordinate anomalies
 Select
     Min(start_lat) as min_start_lat, Max(start_lat) as max_start_lat,
     Min(start_lng) as min_start_lng, Max(start_lng) as max_start_lng,
@@ -48,7 +46,7 @@ Select
     Min(end_lng) as min_end_lng,     Max(end_lng) as max_end_lng
 From dbo.v_rides
 
---Проблемы с GPS(слишком высокая скорость для велика)
+--GPS issues (speed too high for a bike)
 Select
     Count(*) as very_fast
 From dbo.v_rides
